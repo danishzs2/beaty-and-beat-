@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BeachBot Chatbot</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #eaf8f8;
+        display: flex;
+        justify-content: center;
+        padding: 30px;
+      }
+      .chatbox {
+        width: 350px;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px #0002;
+      }
+      .header {
+        background: #008c95;
+        color: white;
+        padding: 18px;
+        font-size: 20px;
+      }
+      #messages {
+        height: 350px;
+        overflow-y: auto;
+        padding: 15px;
+      }
+      .message {
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 10px;
+        max-width: 85%;
+      }
+      .bot {
+        background: #e5f5f5;
+      }
+      .user {
+        background: #008c95;
+        color: white;
+        margin-left: auto;
+      }
+      .controls {
+        display: flex;
+        padding: 10px;
+        gap: 5px;
+      }
+      input {
+        flex: 1;
+        padding: 10px;
+        min-width: 0;
+      }
+      button {
+        background: #008c95;
+        color: white;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="chatbox">
+      <div class="header">🏖️ BeachBot</div>
+
+      <div id="messages">
+        <div class="message bot">
+          Hello! Welcome to BeautyOfBeaches. Ask me about beaches!
+        </div>
+      </div>
+
+      <div class="controls">
+        <input
+          id="userInput"
+          placeholder="Type your question..."
+          onkeydown="if (event.key === 'Enter') sendMessage();"
+        />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <script>
+      function sendMessage() {
+        const input = document.getElementById("userInput");
+        const messages = document.getElementById("messages");
+
+        const question = input.value.trim().toLowerCase();
+
+        if (!question) return;
+
+        messages.innerHTML += `<div class="message user"></div>`;
+
+        messages.lastElementChild.textContent = input.value;
+
+        let reply =
+          "Sorry, I don't know that yet. Try asking about beaches, locations, or activities.";
+
+        if (question.includes("hello") || question.includes("hi")) {
+          reply = "Hello! Welcome to BeautyOfBeaches. 🌴";
+        } else if (question.includes("maldives")) {
+          reply =
+            "The Maldives is famous for white sandy beaches, clear water and beautiful coral reefs.";
+        } else if (question.includes("hawaii")) {
+          reply =
+            "Hawaii offers beautiful beaches, surfing, volcanoes and tropical scenery.";
+        } else if (question.includes("best beach")) {
+          reply =
+            "Some famous beaches include Bora Bora, Maldives, Waikiki and Bondi Beach.";
+        } else if (question.includes("activities")) {
+          reply =
+            "You can enjoy swimming, surfing, snorkeling, diving and beach photography.";
+        } else if (question.includes("thank")) {
+          reply = "You're welcome! Enjoy exploring beautiful beaches! 🏖️";
+        }
+
+        const botMessage = document.createElement("div");
+        botMessage.className = "message bot";
+        botMessage.textContent = reply;
+        messages.appendChild(botMessage);
+
+        input.value = "";
+        messages.scrollTop = messages.scrollHeight;
+      }
+    </script>
+  </body>
+</html>
